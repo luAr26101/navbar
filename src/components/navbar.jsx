@@ -1,14 +1,22 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FaBars } from "react-icons/fa";
-import { links } from "../data";
+import { links, social } from "../data";
 import logo from "../logo.svg";
 
 function Navbar() {
   const [showLinks, setShowLinks] = useState(false);
 
+  const linksRef = useRef(null);
+
   function toggleLinks() {
     setShowLinks((prev) => !prev);
   }
+
+  const linksStyles = {
+    height: showLinks
+      ? `${linksRef.current.getBoundingClientRect().height}px`
+      : "0",
+  };
 
   return (
     <nav>
@@ -19,20 +27,29 @@ function Navbar() {
             <FaBars />
           </button>
         </div>
-        {showLinks && (
-          <div className='links-container'>
-            <ul className='links'>
-              {links.map((link) => {
-                const { id, url, text } = link;
-                return (
-                  <li key={id}>
-                    <a href={url}>{text}</a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
+        <div className='links-container' style={linksStyles}>
+          <ul className='links' ref={linksRef}>
+            {links.map((link) => {
+              const { id, url, text } = link;
+              return (
+                <li key={id}>
+                  <a href={url}>{text}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        {/* social links */}
+        <ul className='social-icons'>
+          {social.map((socialIcon) => {
+            const { id, url, icon } = socialIcon;
+            return (
+              <li key={id}>
+                <a href={url}>{icon}</a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </nav>
   );
